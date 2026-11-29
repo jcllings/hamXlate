@@ -3,10 +3,10 @@ A tool for translating Amateur Radio handset exports. For example, from a specif
 
 ## Run
 
-Requires Java 17 and Maven.
+Requires Java 17 (the Gradle wrapper is included).
 
 ```sh
-mvn spring-boot:run
+./gradlew bootRun
 ```
 
 List available format IDs with `GET http://localhost:8080/api/formats`. Upload a file
@@ -36,4 +36,4 @@ To add a format, implement `CsvFormat` to read and write the shared `Channel`
 representation and register it as a Spring bean with a unique ID. Extend the
 shared representation as needed when implementing real device formats.
 
-Run the tests with `mvn test`.
+Run the tests with `./gradlew test`.
