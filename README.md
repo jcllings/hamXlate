@@ -36,4 +36,5 @@ To add a format, implement `CsvFormat` to read and write the shared `Channel`
 representation and register it as a Spring bean with a unique ID. Extend the
 shared representation as needed when implementing real device formats.
 
-Run the tests with `./gradlew test`.
+Run unit tests with `./gradlew test`, integration tests (`*IntegrationTest`) with
+`./gradlew integrationTest`, or both with `./gradlew check`.
