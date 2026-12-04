@@ -4,8 +4,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class HamXlateApplication {
+public class HamXlateWebServiceApplication {
     public static void main(String[] args) {
-        SpringApplication.run(HamXlateApplication.class, args);
+        SpringApplication.run(HamXlateWebServiceApplication.class, args);
     }
 }

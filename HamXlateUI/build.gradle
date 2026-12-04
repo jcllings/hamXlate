@@ -1,0 +1,3 @@
+// Placeholder for the React / Angular UI, which will eventually live in this module.
+// It calls the HamXlateService HTTP API (see the root README).
+description = 'HamXlate web UI'
