@@ -1,3 +1,35 @@
-// Placeholder for the React / Angular UI, which will eventually live in this module.
-// It calls the HamXlateService HTTP API (see the root README).
+import com.github.gradle.node.npm.task.NpmTask
+
+plugins {
+    id 'com.github.node-gradle.node' version '7.1.0'
+}
+
+// The UI is an npm project (see README.md). Gradle downloads a pinned Node, so the build
+// does not depend on whichever Node (if any) is on the PATH, and wires the UI into the root
+// lifecycle so `./gradlew build` installs, tests, type-checks and bundles it.
 description = 'HamXlate web UI'
+
+node {
+    download = true
+    version = '24.22.1'
+}
+
+tasks.register('npmTest', NpmTask) {
+    dependsOn tasks.named('npmInstall')
+    args = ['test']
+    inputs.dir 'src'
+    inputs.files 'package.json', 'tsconfig.json', 'vite.config.ts'
+    outputs.upToDateWhen { false }
+}
+
+tasks.register('npmBuild', NpmTask) {
+    dependsOn tasks.named('npmInstall')
+    args = ['run', 'build']
+    inputs.dir 'src'
+    inputs.files 'index.html', 'package.json', 'tsconfig.json', 'vite.config.ts'
+    outputs.dir 'dist'
+}
+
+tasks.named('assemble') { dependsOn 'npmBuild' }
+tasks.named('check') { dependsOn 'npmTest' }
+tasks.named('clean') { delete 'dist' }

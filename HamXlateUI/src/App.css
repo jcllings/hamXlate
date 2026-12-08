@@ -1,0 +1,12 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f5f6f8; color: #1d2330; }
+main { max-width: 720px; margin: 2rem auto; padding: 1.5rem; background: #fff; border-radius: 8px; }
+h1 { margin-top: 0; }
+.file { display: block; margin: 1rem 0; font-weight: 600; }
+.file input { display: block; margin-top: 0.4rem; font-weight: normal; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 0.75rem; }
+th, td { text-align: left; padding: 0.3rem 0.4rem; }
+td input, td select { width: 100%; box-sizing: border-box; padding: 0.3rem; }
+button { padding: 0.4rem 0.8rem; cursor: pointer; }
+button.primary { margin-top: 1rem; padding: 0.6rem 1.2rem; font-size: 1rem; }
+.error { color: #b00020; }
+.ok { color: #1b7f3b; }

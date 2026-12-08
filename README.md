@@ -9,7 +9,7 @@ build:
 | Module | Purpose |
 | --- | --- |
 | `HamXlateService` | Spring Boot web service that translates CSV files |
-| `HamXlateUI` | Placeholder for the React / Angular front end |
+| `HamXlateUI` | React + TypeScript front end (see `HamXlateUI/README.md`) |
 
 ```sh
 ./gradlew :HamXlateService:bootRun
